@@ -41,7 +41,7 @@ namespace ecaldqm {
     float tpThreshold_;
     edm::TimeValue_t m_iTime;
     edm::InputTag lumiTag;
-    edm::EDGetTokenT<LumiScalersCollection> lumiScalersToken_; 
+    edm::EDGetTokenT<LumiScalersCollection> lumiScalersToken_;
     double scal_pu;
     bool FindPU = false;
     int nLumi = 0;

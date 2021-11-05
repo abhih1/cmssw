@@ -13,7 +13,7 @@ namespace ecaldqm {
   void OccupancyTask::setParams(edm::ParameterSet const& _params) {
     recHitThreshold_ = _params.getUntrackedParameter<double>("recHitThreshold");
     tpThreshold_ = _params.getUntrackedParameter<double>("tpThreshold");
-    lumiTag = _params.getParameter<edm::InputTag>("scalers"); 
+    lumiTag = _params.getParameter<edm::InputTag>("scalers");
   }
 
   void OccupancyTask::setTokens(edm::ConsumesCollector& _collector) {
@@ -39,16 +39,16 @@ namespace ecaldqm {
                                  bool const& ByLumiResetSwitch,
                                  bool&) {
     if (ByLumiResetSwitch) {
-      MEs_.at("DigiAllByLumi").reset(GetElectronicsMap()); 
+      MEs_.at("DigiAllByLumi").reset(GetElectronicsMap());
       MEs_.at("TPDigiThrAllByLumi").reset(GetElectronicsMap());
       MEs_.at("RecHitThrAllByLumi").reset(GetElectronicsMap());
       MEs_.at("PU").reset(GetElectronicsMap(), -1);
-      MEs_.at("NEvents").reset(GetElectronicsMap(), -1); 
+      MEs_.at("NEvents").reset(GetElectronicsMap(), -1);
       nEv = 0;
       nLumi += 1;
       FindPU = true;
-    }   
-    nEv++; 
+    }
+    nEv++;
     MESet& meLaserCorrProjEta(MEs_.at("LaserCorrProjEta"));
     m_iTime = _evt.time().value();
     if (FillLaser) {
@@ -77,12 +77,10 @@ namespace ecaldqm {
       scal_pu = -1.;
       MESet& mePU(static_cast<MESet&>(MEs_.at("PU")));
       edm::Handle<LumiScalersCollection> lumiScalers;
-      _evt.getByToken(lumiScalersToken_, lumiScalers);
-      //if (lumiScalers.isValid() and not lumiScalers->empty()) {
+      _evt.getByToken(lumiScalersToken_, lumiScalers); 
       auto scalit = lumiScalers->begin();
-      //scal_lumi = scalit->instantLumi();
       scal_pu = scalit->pileup();
-      mePU.fill(getEcalDQMSetupObjects(), double(scal_pu)); 
+      mePU.fill(getEcalDQMSetupObjects(), double(scal_pu));
 
       FindPU = false;
     }
